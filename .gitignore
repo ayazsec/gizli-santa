@@ -1,0 +1,3 @@
+node_modules/
+.admin-acari.txt
+supabase/setup-once.sql
