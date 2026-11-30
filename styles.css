@@ -130,6 +130,19 @@ h2 {
   text-decoration: underline; text-underline-offset: 3px;
 }
 
+/* demo qutusu */
+.demo { margin: 0 0 1.5rem; padding: 1rem 1.1rem; border-radius: 14px; background: var(--night-2); }
+.demo p { margin: 0 0 0.35rem; font-size: 0.92rem; color: var(--frost); }
+.demo p strong { color: var(--paper); }
+.demo code { font: 700 0.92rem/1 var(--body); color: var(--paper); background: var(--night-3); padding: 0.15rem 0.4rem; border-radius: 6px; }
+.demo .joined { margin-top: 0.75rem; }
+.demo-pick {
+  font: 600 0.9rem/1 var(--body); color: var(--ink); background: var(--paper);
+  border: 0; border-radius: 999px; padding: 0.45rem 0.8rem; cursor: pointer;
+}
+.demo-pick:active { transform: scale(0.97); }
+.demo .joined li { padding: 0; background: none; }
+
 /* qoşulanların adları */
 .joined { list-style: none; padding: 0; margin: 0.6rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .joined li {

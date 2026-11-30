@@ -1,4 +1,5 @@
 import { rpc } from "./api.js";
+import { DEMO_PASSWORD } from "./config.js";
 import { generateKeyPair, wrapPrivateKey, unwrapPrivateKey, decryptWith } from "./lib/santa.js";
 
 const view = document.getElementById("view");
@@ -63,8 +64,25 @@ function home() {
   }
   const when = drawn_at ? fmtDate(new Date(drawn_at)) : "";
   sub.textContent = `Püşk atıldı${when ? `: ${when}` : ""}${draw_count > 1 ? ` (${draw_count}-ci püşk)` : ""}. Adını və parolunu yaz, zərfi aç.`;
-  view.innerHTML = `<div id="form"></div>`;
+  view.innerHTML = `${DEMO_PASSWORD ? demoBox(people) : ""}<div id="form"></div>`;
   loginForm("open");
+  if (DEMO_PASSWORD) {
+    view.querySelectorAll(".demo-pick").forEach((b) => b.addEventListener("click", () => {
+      const form = view.querySelector("#form form");
+      form.username.value = b.dataset.name;
+      form.password.value = DEMO_PASSWORD;
+      form.querySelector("#go").focus();
+    }));
+  }
+}
+
+// Portfolio demosu: istənilən demo oyunçu kimi gir və zərfi aç.
+function demoBox(people) {
+  return `<div class="demo">
+    <p><strong>Demo.</strong> Bir ada toxun, sonra "Zərfi gətir". Parol: <code>${esc(DEMO_PASSWORD)}</code></p>
+    <p lang="en">Pick a name, then open the envelope. Password: <code>${esc(DEMO_PASSWORD)}</code></p>
+    <ul class="joined">${people.map((p) => `<li><button type="button" class="demo-pick" data-name="${esc(p.name)}">${esc(p.name)}</button></li>`).join("")}</ul>
+  </div>`;
 }
 
 function registerForm() {
