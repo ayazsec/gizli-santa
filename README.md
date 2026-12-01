@@ -4,7 +4,7 @@ A Secret Santa draw for a group of 22 friends — where **nobody can peek**, not
 
 > *Gizli Santa* is Azerbaijani for "Secret Santa". The UI is in Azerbaijani.
 
-**▶ Live demo: [ayazsec.github.io/gizli-santa](https://ayazsec.github.io/gizli-santa/)** — tap any name, password `santa2026`, then hold the wax seal. Our real game is over; its data was deleted and replaced with eight demo players.
+**▶ Live site: [ayazsec.github.io/gizli-santa](https://ayazsec.github.io/gizli-santa/)** — a second real round is running right now, so there is no demo login at the moment. The screenshots below show the full flow.
 
 <table>
   <tr>
